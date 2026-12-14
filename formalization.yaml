@@ -20,10 +20,10 @@ project:
     coefficient is nonzero with a reverse form of the Nullstellensatz on a
     grid of integers, so no coefficient is computed explicitly.
   authors:
-    - "TODO(human)"
+    - "Tuna Ovul"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "TODO(human)"
+    - "Tuna Ovul"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
@@ -98,7 +98,7 @@ automation:
         standard axioms only.
       cost:
         wall_time: "not fully tracked"
-        spend_usd: "TODO(human)"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
         hardware: "local machine"
       prompting_notes: >-
         One attempt received the statements and the existing proofs only; the
@@ -113,10 +113,10 @@ automation:
         (module system, Lean v4.35.0, Mathlib-only Challenge).
       cost:
         wall_time: "not fully tracked"
-        spend_usd: "TODO(human)"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
         hardware: "local machine"
       prompting_notes: "n/a"
-  spend_usd: "TODO(human)"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
   notes: >-
     No human wrote the Lean proof. The human chose the target and approved
     the formal statements before any proving; AI agents wrote and checked the
