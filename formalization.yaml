@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balandraud's addition theorem for subset sums in Z/pZ"
+  description: >-
+    For a prime p and a set A of residues modulo p that contains no pair
+    a, -a, Balandraud proved in 2012 that the sums of the nonempty subsets
+    of A take at least min(p, |A|(|A|+1)/2) distinct values, and that the
+    sums of all subsets of A, the empty sum included, take at least
+    min(p, 1 + |A|(|A|+1)/2) values. Both bounds are sharp, as the set
+    {1, ..., d} shows, and the theorem implies Selfridge's conjecture on the
+    largest zero-sum-free subset of Z/pZ. The formalization proves both forms
+    for every prime p. It follows the polynomial method of Balandraud's later
+    paper "Addition theorems in F_p via the polynomial method" and proves its
+    Theorem 2 along the way: for every alpha ≤ |A|, the subsets with at least
+    alpha elements have at least min(p, |A|(|A|+1)/2 - alpha(alpha+1)/2 + 1)
+    distinct sums. The argument applies Mathlib's Combinatorial
+    Nullstellensatz on a grid built from A, and shows that the key
+    coefficient is nonzero with a reverse form of the Nullstellensatz on a
+    grid of integers, so no coefficient is computed explicitly.
+  authors:
+    - "TODO(human)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TODO(human)"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B30", "11P70", "11B75"]
+
+sources:
+  - title: "An addition theorem and maximal zero-sum free sets in Z/pZ"
+    authors:
+      - "Éric Balandraud"
+    id: "doi:10.1007/s11856-011-0171-9"
+    type: paper
+    location: >-
+      Israel Journal of Mathematics 188 (2012), 405-429; erratum, Israel
+      Journal of Mathematics 192 (2012), 1009-1010
+      (doi:10.1007/s11856-012-0065-5); preprint arXiv:0907.3492
+    relationship: formalizes
+    note: >-
+      The two compared theorems are this paper's main theorem (Theorem 5 of
+      arXiv:0907.3492), for the nonempty subset sums and for all subset sums.
+      The paper proves it with the polynomial method and a binomial
+      determinant. The Lean proof does not compute that determinant; it
+      follows the coefficient-free argument of the next source.
+    author_endorsement: not-contacted
+  - title: "Addition theorems in F_p via the polynomial method"
+    authors:
+      - "Éric Balandraud"
+    id: "arXiv:1702.06419"
+    type: paper
+    location: "https://arxiv.org/abs/1702.06419"
+    relationship: adapts
+    note: >-
+      The proof follows this paper's argument for its Theorem 2 (the sums of
+      the subsets with at least alpha elements, for every alpha ≤ |A|), which
+      the development proves as Balandraud.Addition.card_sumsGE and
+      specialises to alpha = 1 and alpha = 0. Where the paper computes a coefficient, the
+      formalization shows it is nonzero with a reverse Combinatorial
+      Nullstellensatz and a uniqueness argument for an extremal grid point.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/tunaovul/balandraud-lean/tree/be42d6530e9f868d12ccd69f95a5c27c73fe7fd2"
+    relationship: other
+    note: >-
+      The same proof (Balandraud/Addition.lean there) on Lean v4.33.1. This
+      repository is a port of it to Lean v4.35.0, the module system and
+      Mathlib alone; the mathematical argument is unchanged.
+
+status:
+  scope: >-
+    Formalizes, for every prime p and every A ⊆ ZMod p with no pair a, -a
+    in A, the lower bounds min(p, |A|(|A|+1)/2) on the number of distinct
+    sums of nonempty subsets of A and min(p, 1 + |A|(|A|+1)/2) on the number
+    of distinct sums of all subsets of A. The development also proves the
+    bound for the subsets with at least alpha elements for every
+    alpha ≤ |A| (Balandraud.Addition.card_sumsGE), but that theorem is not one of the
+    compared declarations. Composite moduli, other groups and the
+    characterisation of the extremal sets are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Found the proof by adapting an earlier Lean proof of Selfridge's
+        conjecture by the same pipeline to every alpha, with Lean compiler
+        feedback through a Lean language-server tool. All runs used a research
+        harness with a locked statement, kernel-checked verification and
+        standard axioms only.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "TODO(human)"
+        hardware: "local machine"
+      prompting_notes: >-
+        One attempt received the statements and the existing proofs only; the
+        run that produced the verified proof received the earlier proof, its
+        route notes and the 2017 paper.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Orchestration, literature and statement checks, cleanup of the Lean
+        code, documentation, and the port of the proof to this Palomar layout
+        (module system, Lean v4.35.0, Mathlib-only Challenge).
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "TODO(human)"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "TODO(human)"
+  notes: >-
+    No human wrote the Lean proof. The human chose the target and approved
+    the formal statements before any proving; AI agents wrote and checked the
+    proof, and the Lean kernel checked it. The tools used are Lean 4 and
+    Mathlib, Claude Code, and the harness described above.
+
+fidelity:
+  divergences: >-
+    None known. The statement covers every prime p, including p = 2, where
+    the hypothesis forces A to be empty and both bounds are trivial. Sets are
+    finite sets of residues, so no element is repeated. The subset sums are
+    counted as a set of residues, so the bound is on the number of distinct
+    values.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The formal
+    statements were approved by the human maintainer before proving.
+
+alignment:
+  namespace: "Balandraud.Addition"
+  statements:
+    - source: "Balandraud (2012), main theorem, nonempty subset sums (Theorem 5 of arXiv:0907.3492)"
+      lean: "Balandraud.Addition.addition_theorem_nonempty"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every prime p and A ⊆ ZMod p with -a ∉ A for all a ∈ A:
+        min p (|A|(|A|+1)/2) ≤ |nsums A|, where nsums A is the set of sums of
+        the nonempty subsets of A.
+    - source: "Balandraud (2012), main theorem, all subset sums (Theorem 5 of arXiv:0907.3492)"
+      lean: "Balandraud.Addition.addition_theorem"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every prime p and A ⊆ ZMod p with -a ∉ A for all a ∈ A:
+        min p (1 + |A|(|A|+1)/2) ≤ |sums A|, where sums A is the set of sums
+        of all subsets of A, the empty sum 0 included.
+
+acknowledgements: >-
+  Mathlib, in particular its Combinatorial Nullstellensatz.
