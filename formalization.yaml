@@ -58,9 +58,15 @@ sources:
       The proof follows this paper's argument for its Theorem 2 (the sums of
       the subsets with at least alpha elements, for every alpha ≤ |A|), which
       the development proves as Balandraud.Addition.card_sumsGE and
-      specialises to alpha = 1 and alpha = 0. Where the paper computes a coefficient, the
-      formalization shows it is nonzero with a reverse Combinatorial
-      Nullstellensatz and a uniqueness argument for an extremal grid point.
+      specialises to alpha = 1 and alpha = 0. Like the paper, it never
+      computes the key coefficient: an auxiliary polynomial vanishes at
+      every point of a grid but one, so the coefficient is nonzero. The
+      paper takes this step from the coefficient formula of Karasev-Petrov
+      and Lasoń. The formalization instead proves the special case it needs,
+      a reverse Combinatorial Nullstellensatz (revCN), from Mathlib's
+      Combinatorial Nullstellensatz, and proves the uniqueness of the
+      extremal point on a grid of integers. The closed-form coefficients in
+      the paper's annex are not used.
     author_endorsement: not-contacted
 
 related_formalizations:
